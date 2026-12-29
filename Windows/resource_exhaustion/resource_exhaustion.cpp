@@ -42,11 +42,11 @@ int main(int argc, char* argv[])
 	for (;;)
 	{
 		spawn();
-		LPVOID h = VirtualAlloc(nullptr, 512ULL << 20, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+		LPVOID h = VirtualAlloc(nullptr, 64ULL << 20, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
 		if (h)
 		{
 			volatile char* p = (volatile char*)h;
-			for (size_t i = 0; i < (512ULL << 20); i += 4096)
+			for (size_t i = 0; i < (64ULL << 20); i += 4096)
 			{
 				p[i] = (char)i;
 			}
