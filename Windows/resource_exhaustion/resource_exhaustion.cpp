@@ -29,15 +29,11 @@ static void spawn()
 	si.cb = sizeof(si);
 	PROCESS_INFORMATION pi = {};
 
-	if (CreateProcessA(path, (LPSTR)"\"rechecked\" /quiet", nullptr, nullptr,
-		FALSE, 0, nullptr, nullptr, &si, &pi))
-	{
-		CloseHandle(pi.hThread);
-		CloseHandle(pi.hProcess);	
-	}
+	CreateProcessA(path, nullptr, nullptr, nullptr,
+		FALSE, 0, nullptr, nullptr, &si, &pi);
 }
 
-int main(int argc, char* argv[])
+int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
 {
 	for (;;)
 	{
